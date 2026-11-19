@@ -195,14 +195,42 @@ fi
 
 # gconf.zsh
 function gconf() {
-  projData=$(gcloud config configurations list | peco)
-  if echo "${projData}" | grep -E "^[a-zA-Z].*" > /dev/null ; then
-    config=$(echo ${projData} | awk '{print $1}')
-    gcloud config configurations activate ${config}
+    local config account project
 
-    echo "=== The current account is as follows ==="
-    gcloud config configurations list | grep "${config}"
-  fi
+    # 1. pecoでConfigurationを選択
+    config=$(gcloud config configurations list \
+        --format="value(name)" | peco) || return
+
+    [[ -n "$config" ]] || return
+
+    # 2. 選択したConfigurationの情報を取得
+    account=$(gcloud config configurations describe "$config" \
+        --format="value(properties.core.account)") || return
+
+    project=$(gcloud config configurations describe "$config" \
+        --format="value(properties.core.project)") || return
+
+    if [[ -z "$account" || -z "$project" ||
+          "$account" == "(unset)" || "$project" == "(unset)" ]]; then
+        echo "ERROR: accountまたはprojectが未設定です" >&2
+        return 1
+    fi
+
+    # 3. ADCの認証アカウントを切り替え
+    echo "Switching ADC to: $account"
+    gcloud auth application-default login "$account" \
+        --project="$project" || return 1
+
+    # 4. ADCのクォータプロジェクトを同期
+    gcloud auth application-default set-quota-project \
+        "$project" || return 1
+
+    # 5. gcloudのConfigurationを切り替え
+    gcloud config configurations activate "$config" || return 1
+
+    # 6. 結果表示
+    echo "=== Current GCP configuration ==="
+    gcloud config list
 }
 
 # The next line updates PATH for the Google Cloud SDK.
