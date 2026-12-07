@@ -193,45 +193,48 @@ elif $IS_WSL; then
 fi
 
 
+## gcloud
+CLOUDSDK_CONFIG="$HOME/.config/gcloud-search-console" 
+
 # gconf.zsh
 function gconf() {
     local config account project
 
-    # 1. pecoでConfigurationを選択
+    # Configuration選択
     config=$(gcloud config configurations list \
         --format="value(name)" | peco) || return
-
     [[ -n "$config" ]] || return
 
-    # 2. 選択したConfigurationの情報を取得
+    # アカウント・プロジェクト取得
     account=$(gcloud config configurations describe "$config" \
-        --format="value(properties.core.account)") || return
+        --format="value(properties.core.account)") || return 1
 
     project=$(gcloud config configurations describe "$config" \
-        --format="value(properties.core.project)") || return
+        --format="value(properties.core.project)") || return 1
 
     if [[ -z "$account" || -z "$project" ||
           "$account" == "(unset)" || "$project" == "(unset)" ]]; then
-        echo "ERROR: accountまたはprojectが未設定です" >&2
+        echo "ERROR: account/projectが未設定です" >&2
         return 1
     fi
 
-    # 3. ADCの認証アカウントを切り替え
-    echo "Switching ADC to: $account"
+    # ADCの認証アカウントを切り替える（必須）
+    echo "Switching ADC account: $account"
     gcloud auth application-default login "$account" \
-        --project="$project" || return 1
+        --project="$project" \
+        --billing-project="$project" || return 1
 
-    # 4. ADCのクォータプロジェクトを同期
+    # ADCのクォータプロジェクトを同期
     gcloud auth application-default set-quota-project \
         "$project" || return 1
 
-    # 5. gcloudのConfigurationを切り替え
+    # gcloudのConfigurationを切り替える
     gcloud config configurations activate "$config" || return 1
 
-    # 6. 結果表示
     echo "=== Current GCP configuration ==="
     gcloud config list
 }
+
 
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then 
