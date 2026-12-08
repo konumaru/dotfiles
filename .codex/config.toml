@@ -154,6 +154,7 @@ source = "/Users/konumaru/.cache/codex-runtimes/codex-primary-runtime/plugins/op
 
 [features]
 js_repl = false
+apps = false
 
 [desktop]
 followUpQueueMode = "queue"

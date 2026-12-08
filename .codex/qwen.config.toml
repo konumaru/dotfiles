@@ -1,0 +1,22 @@
+# Qwen via local Ollama. Select with: codex --profile qwen
+model = "qwen3.5:9b"
+model_provider = "ollama-local"
+model_catalog_json = "/home/konumaru/.codex/model.json"
+model_context_window = 65536
+model_reasoning_effort = "high"
+
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+approvals_reviewer = "user"
+
+[sandbox_workspace_write]
+writable_roots = ["/home/konumaru/Documents/repository"]
+network_access = true
+
+[model_providers.ollama-local]
+name = "Ollama"
+base_url = "http://127.0.0.1:11434/v1/"
+wire_api = "responses"
+
+[features]
+apps = false

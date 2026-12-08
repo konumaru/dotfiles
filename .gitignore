@@ -9,7 +9,7 @@
 .config/nvim/lazy-lock.json
 
 .codex/*
-!.codex/config.toml
+!.codex/*config.toml
 !.codex/skills/*
 
 .xdg-data/
