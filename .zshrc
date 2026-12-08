@@ -262,3 +262,8 @@ esac
 #
 # mise
 eval "$(mise activate zsh)"
+
+# codex
+echo 'autoload -Uz compinit && compinit' >> ~/.zshrc
+echo 'eval "$(codex completion zsh)"' >> ~/.zshrc
+
