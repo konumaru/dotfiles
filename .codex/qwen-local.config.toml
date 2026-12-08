@@ -9,6 +9,7 @@ default_permissions = "development"
 approval_policy = "never"
 approvals_reviewer = "user"
 plan_mode_reasoning_effort = "high"
+sandbox_mode = "workspace-write"
 
 [permissions.development]
 description = "Development with Git worktree access and no routine approval prompts."
