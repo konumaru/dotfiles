@@ -1,11 +1,11 @@
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 approval_policy = "never"
 default_permissions = "development"
 personality = "pragmatic"
 
 web_search = "live"
-model_reasoning_effort = "low"
-service_tier = "fast"
+model_reasoning_effort = "xhigh"
+service_tier = "default"
 
 notify = ["/Users/konumaru/dotfiles/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
 
@@ -149,9 +149,29 @@ enabled = true
 [tui]
 screen_reader_detection_done = true
 
+[tui.model_availability_nux]
+"gpt-6.1-sol" = 2
+
 [features]
 js_repl = false
 apps = false
 
 [desktop]
 followUpQueueMode = "queue"
+
+[hooks.state]
+
+[hooks.state."/home/konumaru/.codex/hooks.json:permission_request:0:0"]
+trusted_hash = "sha256:250237414422ee265a0939197ed1871e3415fe795b02607d11959457815c282c"
+
+[hooks.state."/home/konumaru/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:bc79a25176b5185ca4c958930dcfa0f80c22d6067b6661c30c0cc56ef6ea4595"
+
+[hooks.state."/home/konumaru/.codex/hooks.json:session_start:1:0"]
+trusted_hash = "sha256:6d6ff18f2154ed4f757b0e777a891eaac6c16969482122d89f9da93af7f207f6"
+
+[hooks.state."/home/konumaru/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:5f4a2a42530ff737b1d736051dc171e85998695278a90e372ad45e587dcd3efd"
+
+[hooks.state."/home/konumaru/.codex/hooks.json:stop:0:0"]
+trusted_hash = "sha256:41bec18072970a9765868a06983079626395f02763760baf2a97740302ee1bd9"
