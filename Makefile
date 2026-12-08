@@ -12,8 +12,8 @@ help: # Show help for each of the Makefile recipes.
 
 .PHONY: deploy
 deploy: # Create symlink to home directory.
-	mkdir -p ${HOME}/.config
-	@$(foreach val, $(DOTFILES), ln -sfnv $(abspath $(val)) $(HOME)/$(val);)
+	mkdir -p "${HOME}/.config"
+	@bash bin/deploy.sh "$(HOME)" $(foreach val,$(DOTFILES),"$(abspath $(val))")
 
 
 .PHONY: list
