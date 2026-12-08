@@ -264,6 +264,25 @@ esac
 eval "$(mise activate zsh)"
 
 # codex
-echo 'autoload -Uz compinit && compinit' >> ~/.zshrc
-echo 'eval "$(codex completion zsh)"' >> ~/.zshrc
+autoload -Uz compinit && compinit
+eval "$(codex completion zsh)"
+## プロファイル名の動的補完
+_codex_with_profiles() {
+    local -a profiles
+    local file name
 
+    case "${words[CURRENT-1]}" in
+        --profile|-p)
+            for file in "${CODEX_HOME:-$HOME/.codex}"/*.config.toml(N); do
+                name="${file:t}"
+                profiles+=("${name%.config.toml}")
+            done
+            compadd -- "${profiles[@]}"
+            ;;
+        *)
+            _codex "$@"
+            ;;
+    esac
+}
+
+compdef _codex_with_profiles codex
