@@ -107,6 +107,7 @@ enabled = false
 [permissions.development]
 description = "Development with Git worktree access and no routine approval prompts."
 extends = ":workspace"
+filesystem."/home/konumaru/.local/share/yomitoka/note-browser-profile" = "write"
 
 # Keep repositories and sibling worktrees under this directory.
 [permissions.development.workspace_roots]
@@ -150,6 +151,7 @@ enabled = true
 screen_reader_detection_done = true
 
 [tui.model_availability_nux]
+"gpt-6.1-sol" = 4
 "gpt-6.2-astra" = 4
 
 [features]
